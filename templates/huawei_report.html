@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Trending Daily</title>
+    <style>
+        /* 基础样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.6;
+        }
+        
+        /* 华为红 */
+        .huawei-red {
+            color: #C7000B;
+        }
+        
+        .huawei-bg {
+            background-color: #C7000B;
+        }
+        
+        /* 邮件容器 */
+        .email-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #f5f5f5;
+        }
+        
+        /* 头部 */
+        .header {
+            background-color: #C7000B;
+            padding: 40px 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .header .subtitle {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .header .date {
+            margin-top: 15px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        
+        /* 统计摘要 */
+        .stats-section {
+            padding: 30px;
+            background-color: white;
+            margin: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .stats-title {
+            font-size: 18px;
+            color: #333;
+            margin: 0 0 20px 0;
+            font-weight: 500;
+        }
+        
+        .stats-grid {
+            display: table;
+            width: 100%;
+        }
+        
+        .stat-item {
+            display: table-cell;
+            text-align: center;
+            padding: 15px;
+            width: 25%;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 600;
+            color: #C7000B;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        /* 技能列表 */
+        .skills-section {
+            padding: 0 20px 20px 20px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            color: #333;
+            margin: 30px 20px 15px 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #C7000B;
+            font-weight: 500;
+        }
+        
+        /* 技能卡片 */
+        .skill-card {
+            background-color: white;
+            margin: 0 0 15px 0;
+            border-radius: 4px;
+            border-left: 4px solid #C7000B;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .skill-header {
+            padding: 20px 20px 10px 20px;
+        }
+        
+        .skill-rank {
+            display: inline-block;
+            font-size: 20px;
+            font-weight: 700;
+            color: #C7000B;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+        
+        .skill-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+        }
+        
+        .skill-name:hover {
+            color: #C7000B;
+        }
+        
+        .skill-meta {
+            padding: 0 20px 15px 20px;
+        }
+        
+        .skill-category {
+            display: inline-block;
+            background-color: #f0f0f0;
+            color: #666;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .skill-trend {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .trend-up {
+            color: #C7000B;
+        }
+        
+        .trend-down {
+            color: #999;
+        }
+        
+        .trend-stable {
+            color: #666;
+        }
+        
+        .trend-new {
+            color: #FF6B35;
+        }
+        
+        .skill-installs {
+            display: inline-block;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .skill-description {
+            padding: 0 20px 15px 20px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .skill-ai-summary {
+            padding: 12px 20px;
+            background-color: #fafafa;
+            border-top: 1px solid #f0f0f0;
+            color: #444;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .ai-label {
+            color: #C7000B;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        /* 热门/新星标签 */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .badge-hot {
+            background-color: #C7000B;
+            color: white;
+        }
+        
+        .badge-new {
+            background-color: #FF6B35;
+            color: white;
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 30px;
+        }
+        
+        .footer-brand {
+            color: #C7000B;
+            font-weight: 500;
+        }
+        
+        /* 响应式 */
+        @media screen and (max-width: 600px) {
+            .stat-item {
+                display: block;
+                width: 50%;
+                float: left;
+                box-sizing: border-box;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .skill-rank {
+                display: block;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>Skills Trending Daily</h1>
+            <p class="subtitle">开发者生态洞察日报</p>
+            <p class="date">{{ date }}</p>
+        </div>
+        
+        <!-- 统计摘要 -->
+        <div class="stats-section">
+            <h2 class="stats-title">今日概览</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">{{ stats.total }}</div>
+                    <div class="stat-label">技能总数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #FF6B35;">{{ stats.new_count }}</div>
+                    <div class="stat-label">新星技能</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #C7000B;">{{ stats.rising_count }}</div>
+                    <div class="stat-label">上升技能</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #E74C3C;">{{ stats.hot_count }}</div>
+                    <div class="stat-label">热门技能</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CI/CD Pipeline 专题 -->
+        {% if cicd_skills %}
+        <div class="section-title" style="background: linear-gradient(90deg, #C7000B 0%, #FF6B35 100%); color: white; padding: 15px 20px; border-radius: 4px; margin: 30px 20px 20px 20px;">
+            🚀 CI/CD Pipeline 专题分析
+            <span style="font-size: 13px; font-weight: normal; display: block; margin-top: 5px; opacity: 0.9;">高星 DevOps 工具深度洞察</span>
+        </div>
+        <div class="skills-section">
+            <div style="padding: 0 20px 15px 20px; color: #666; font-size: 14px; line-height: 1.8;">
+                <strong style="color: #C7000B;">趋势概览：</strong>
+                本期 CI/CD 领域呈现强劲增长态势，GitHub Actions 继续领跑市场，Argo CD 在 GitOps 领域表现突出。
+                Kubernetes 原生工具（Tekton、Argo） adoption 率持续提升，反映出云原生 CI/CD 成为主流趋势。
+                BuildKit 等构建优化工具获得广泛关注，开发者对构建速度和效率的要求越来越高。
+            </div>
+            {% for skill in cicd_skills %}
+            <div class="skill-card" style="border-left-color: #FF6B35;">
+                <div class="skill-header">
+                    <span class="skill-rank" style="color: #FF6B35;">#{{ skill.rank }}</span>
+                    <a href="{{ skill.url }}" class="skill-name">{{ skill.name }}</a>
+                    {% if skill.is_hot %}<span class="badge badge-hot">HOT</span>{% endif %}
+                    {% if skill.is_new %}<span class="badge badge-new">NEW</span>{% endif %}
+                </div>
+                <div class="skill-meta">
+                    <span class="skill-category" style="background-color: #FFF0E8; color: #FF6B35;">{{ skill.category }}</span>
+                    <span class="skill-trend {% if '↑' in skill.trend_status %}trend-up{% else %}trend-stable{% endif %}">
+                        {{ skill.trend_status }}
+                    </span>
+                    <span class="skill-installs">{{ skill.installs }}</span>
+                    {% if skill.install_growth > 0 %}
+                    <span style="color: #C7000B; font-size: 13px; font-weight: 600;">+{{ skill.install_growth }}%</span>
+                    {% endif %}
+                </div>
+                <div class="skill-description">{{ skill.description }}</div>
+                {% if skill.ai_summary %}
+                <div class="skill-ai-summary" style="background: linear-gradient(90deg, #FFF8F5 0%, #ffffff 100%); border-left: 3px solid #FF6B35;">
+                    <span class="ai-label" style="color: #FF6B35;">🔍 深度洞察:</span>{{ skill.ai_summary }}
+                </div>
+                {% endif %}
+                {% if skill.key_features %}
+                <div style="padding: 10px 20px; background-color: #fafafa; border-top: 1px solid #f0f0f0;">
+                    <span style="color: #666; font-size: 12px;">标签: </span>
+                    {% for tag in skill.key_features %}
+                    <span style="display: inline-block; background-color: #e8e8e8; color: #555; padding: 2px 8px; border-radius: 3px; font-size: 11px; margin-right: 5px;">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <!-- 专题总结 -->
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 4px; padding: 20px; margin-top: 20px; border-left: 4px solid #C7000B;">
+                <h4 style="margin: 0 0 15px 0; color: #C7000B; font-size: 16px;">💡 选型建议</h4>
+                <div style="color: #555; font-size: 13px; line-height: 1.8;">
+                    <p style="margin: 0 0 10px 0;"><strong>初创团队/开源项目：</strong>推荐 GitHub Actions，免费额度充足，生态丰富，与代码仓库无缝集成。</p>
+                    <p style="margin: 0 0 10px 0;"><strong>企业级应用：</strong>GitLab CI 提供完整的 DevOps 平台，Jenkins 适合需要高度定制化的场景。</p>
+                    <p style="margin: 0 0 10px 0;"><strong>云原生/K8s：</strong>Argo CD 是 GitOps 首选，Tekton 适合构建自定义 CI/CD 平台。</p>
+                    <p style="margin: 0;"><strong>构建优化：</strong>所有项目都应考虑采用 BuildKit，可显著提升镜像构建速度。</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- 新星技能 -->
+        {% if new_skills %}
+        <div class="section-title">🔥 新星技能（首次上榜）</div>
+        <div class="skills-section">
+            {% for skill in new_skills %}
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-rank">#{{ skill.rank }}</span>
+                    <a href="{{ skill.url }}" class="skill-name">{{ skill.name }}</a>
+                    <span class="badge badge-new">NEW</span>
+                </div>
+                <div class="skill-meta">
+                    <span class="skill-category">{{ skill.category }}</span>
+                    <span class="skill-trend trend-new">🔥 New</span>
+                    <span class="skill-installs">{{ skill.installs }}</span>
+                </div>
+                <div class="skill-description">{{ skill.description }}</div>
+                {% if skill.ai_summary %}
+                <div class="skill-ai-summary">
+                    <span class="ai-label">AI 洞察:</span>{{ skill.ai_summary }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- 上升技能 -->
+        {% if rising_skills %}
+        <div class="section-title">↑ 上升最快</div>
+        <div class="skills-section">
+            {% for skill in rising_skills %}
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-rank">#{{ skill.rank }}</span>
+                    <a href="{{ skill.url }}" class="skill-name">{{ skill.name }}</a>
+                </div>
+                <div class="skill-meta">
+                    <span class="skill-category">{{ skill.category }}</span>
+                    <span class="skill-trend trend-up">↑ {{ skill.rank_change }} 位</span>
+                    <span class="skill-installs">{{ skill.installs }}</span>
+                </div>
+                <div class="skill-description">{{ skill.description }}</div>
+                {% if skill.ai_summary %}
+                <div class="skill-ai-summary">
+                    <span class="ai-label">AI 洞察:</span>{{ skill.ai_summary }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- 热门技能 -->
+        {% if hot_skills %}
+        <div class="section-title">⭐ 热门技能（安装增长 >20%）</div>
+        <div class="skills-section">
+            {% for skill in hot_skills %}
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-rank">#{{ skill.rank }}</span>
+                    <a href="{{ skill.url }}" class="skill-name">{{ skill.name }}</a>
+                    <span class="badge badge-hot">HOT</span>
+                </div>
+                <div class="skill-meta">
+                    <span class="skill-category">{{ skill.category }}</span>
+                    <span class="skill-trend trend-up">+{{ skill.install_growth }}%</span>
+                    <span class="skill-installs">{{ skill.installs }}</span>
+                </div>
+                <div class="skill-description">{{ skill.description }}</div>
+                {% if skill.ai_summary %}
+                <div class="skill-ai-summary">
+                    <span class="ai-label">AI 洞察:</span>{{ skill.ai_summary }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- 全部技能 TOP 30 -->
+        <div class="section-title">📊 TOP 30 技能榜单</div>
+        <div class="skills-section">
+            {% for skill in skills[:30] %}
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-rank">#{{ skill.rank }}</span>
+                    <a href="{{ skill.url }}" class="skill-name">{{ skill.name }}</a>
+                    {% if skill.is_new %}<span class="badge badge-new">NEW</span>{% endif %}
+                    {% if skill.is_hot %}<span class="badge badge-hot">HOT</span>{% endif %}
+                </div>
+                <div class="skill-meta">
+                    <span class="skill-category">{{ skill.category if skill.category else 'Development Tools' }}</span>
+                    {% if skill.trend_status %}
+                    <span class="skill-trend 
+                        {% if '↑' in skill.trend_status %}trend-up
+                        {% elif '↓' in skill.trend_status %}trend-down
+                        {% elif 'New' in skill.trend_status %}trend-new
+                        {% else %}trend-stable{% endif %}">
+                        {{ skill.trend_status }}
+                    </span>
+                    {% endif %}
+                    <span class="skill-installs">{{ skill.installs }}</span>
+                </div>
+                <div class="skill-description">{{ skill.description }}</div>
+                {% if skill.ai_summary %}
+                <div class="skill-ai-summary">
+                    <span class="ai-label">AI 洞察:</span>{{ skill.ai_summary }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="footer">
+            <p><span class="footer-brand">Skills Trending Daily</span> - 自动化技能趋势追踪系统</p>
+            <p>数据来源: skills.sh/trending | 报告生成时间: {{ date }}</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #bbb;">
+                本邮件由 OpenClaw 自动化系统生成
+            </p>
+        </div>
+    </div>
+</body>
+</html>

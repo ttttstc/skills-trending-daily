@@ -1,0 +1,56 @@
+{
+  "_comment": "Skills Trending Daily 配置文件",
+  
+  "email": {
+    "_comment_smtp": "SMTP 服务器配置",
+    "smtp_server": "smtp.qq.com",
+    "smtp_port": 465,
+    "use_tls": false,
+    
+    "_comment_auth": "邮箱认证信息（注意：QQ邮箱需要使用授权码，不是登录密码）",
+    "sender": "your-email@qq.com",
+    "auth_code": "your-auth-code",
+    
+    "_comment_receiver": "收件人邮箱，可以是单个邮箱或邮箱列表",
+    "receiver": "receiver@example.com",
+    
+    "_comment_subject": "邮件主题模板，{date} 会被替换为当前日期",
+    "subject_template": "【Skills日报】{date} 热门技能趋势"
+  },
+  
+  "llm": {
+    "_comment_api": "【必需】Gemini API 配置 - 用于 AI 深度分析功能",
+    "_comment_note": "💡 如果不配置，系统仍能运行但只能使用基础分析（无 AI 洞察）",
+    "provider": "gemini",
+    "api_key": "your-gemini-api-key",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-1.5-flash",
+    "temperature": 0.7,
+    "max_tokens": 800
+  },
+  
+  "fetch": {
+    "_comment_top_n": "抓取技能数量（1-100）",
+    "top_n": 50,
+    
+    "_comment_detail": "是否抓取详情页（会增加时间和请求量）",
+    "enable_detail_fetch": false,
+    
+    "_comment_delay": "请求间隔（秒），避免请求过快",
+    "delay_between_requests": 1.0,
+    
+    "_comment_retries": "最大重试次数",
+    "max_retries": 3
+  },
+  
+  "report": {
+    "_comment_template": "邮件模板文件名",
+    "template": "huawei_report.html",
+    
+    "_comment_save": "是否保存本地报告文件",
+    "save_local": true,
+    
+    "_comment_send": "是否发送邮件（需要先配置 email）",
+    "send_email": false
+  }
+}
